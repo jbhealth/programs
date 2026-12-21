@@ -4,7 +4,7 @@
 <meta charset="utf-8"/>
 <meta name="robots" content="noindex, nofollow"/>
 <meta http-equiv="Cache-Control" content="no-cache, must-revalidate"/>
-<meta name="jb-build" content="20261126T180251Z"/>
+<meta name="jb-build" content="20261221T182954Z"/>
 <meta name="jb-key" content="JB_EC"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>JB Health</title>
@@ -35,6 +35,7 @@ body{font-family:'DM Sans',sans-serif;background:var(--warm);color:var(--dark);m
 .program-panel{display:none;} .program-panel.active{display:block;}
 .program-header{margin-bottom:6px;padding-bottom:14px;border-bottom:1px solid var(--border);}
 .program-title{font-family:'Playfair Display',serif;font-size:21px;font-weight:700;color:var(--navy);margin-bottom:4px;}
+.program-line{font-size:15px;color:var(--navy);line-height:1.45;margin-bottom:6px;}
 .lead{font-size:13px;color:var(--grey);line-height:1.5;}
 .section-label{font-size:10px;font-weight:500;letter-spacing:0.18em;text-transform:uppercase;color:var(--grey);margin:22px 0 10px;}
 .cardio-info{background:var(--accent);border:1px solid var(--border);border-radius:10px;padding:12px 14px;margin-bottom:10px;}
@@ -217,16 +218,16 @@ function groups(list){var cards=[],out=[];list.forEach(function(i){var c=i.close
 function val(g,f){return g.f[f]?g.f[f].value.trim():"";}
 function buildPayload(){var recs=[],bad=false;groups(scoped()).forEach(function(g){
   ["sets","reps","weight"].forEach(function(f){if(g.f[f])g.f[f].classList.remove("bad");});
-  var p=prescribed(g.presc),w=null,z=false,v=val(g,"weight");
-  if(v){var mm=v.match(/(\d+(?:\.\d+)?)/);if(mm){var cv=parseFloat(mm[1]);if(isFinite(cv)&&cv>0&&cv<=300)w=cv;else if(isFinite(cv)&&cv===0)z=true;else if(isFinite(cv)){g.f.weight.classList.add("bad");bad=true;}}}
-  if(w===null&&!z){var pw=parseFloat(g.f.weight?g.f.weight.dataset.pw:NaN);if(isFinite(pw))w=pw;}
+  var p=prescribed(g.presc),w=null,z=false,v=val(g,"weight"),band=null;
+  if(v){var mm=v.match(/(\d+(?:\.\d+)?)/);if(mm){var cv=parseFloat(mm[1]);if(isFinite(cv)&&cv>0&&cv<=300)w=cv;else if(isFinite(cv)&&cv===0)z=true;else if(isFinite(cv)){g.f.weight.classList.add("bad");bad=true;}}else{band=v.replace(/\s+/g," ").slice(0,40);}}
+  if(w===null&&!z&&!band){var pw=parseFloat(g.f.weight?g.f.weight.dataset.pw:NaN);if(isFinite(pw))w=pw;else if(g.f.weight&&g.f.weight.dataset.pb)band=g.f.weight.dataset.pb;}
   var sets=p.sets,sv=val(g,"sets");
   if(sv){var sn=/^\d{1,2}$/.test(sv)?parseInt(sv,10):NaN;if(isFinite(sn)&&sn>=1&&sn<=20)sets=sn;else{g.f.sets.classList.add("bad");bad=true;}}
   var reps=p.reps,dist=p.distance,rv=val(g,"reps");
   if(rv){reps=rv.slice(0,20);dist=null;}
-  var rec={ex:g.name,weight:w,unit:(w===null?null:"kg"),sets:sets,reps:reps,distance:dist,program:g.prog},lw=(w===null&&g.f.weight)?(g.f.weight.dataset.w||""):"";if(lw)rec.load=lw;var nv=val(g,"note").replace(/\s+/g," ").trim();if(nv)rec.note=nv.slice(0,200);recs.push(rec);});
+  var rec={ex:g.name,weight:w,unit:(w===null?null:"kg"),sets:sets,reps:reps,distance:dist,program:g.prog},lw=(w===null&&g.f.weight)?(g.f.weight.dataset.w||""):"";if(lw)rec.load=lw;if(band&&w===null)rec.band=band;var nv=val(g,"note").replace(/\s+/g," ").trim();if(nv)rec.note=nv.slice(0,200);recs.push(rec);});
   if(bad)return null;return {code:CLIENT,token:TOKEN,date:today(),records:recs};}
-function buildBlock(){var byProg={},order=[];groups(scoped()).forEach(function(g){var v=val(g,"weight"),pw=parseFloat(g.f.weight?g.f.weight.dataset.pw:NaN),line;if(v){line=v;}else if(isFinite(pw)){line=pw+"kg (as prescribed)";}else{line="as prescribed";}
+function buildBlock(){var byProg={},order=[];groups(scoped()).forEach(function(g){var v=val(g,"weight"),pw=parseFloat(g.f.weight?g.f.weight.dataset.pw:NaN),line;var pb=g.f.weight?(g.f.weight.dataset.pb||""):"";if(v){line=v;}else if(isFinite(pw)){line=pw+"kg (as prescribed)";}else if(pb){line=pb+" (as prescribed)";}else{line="as prescribed";}
   var sv=val(g,"sets"),rv=val(g,"reps"),did="";
   if(sv||rv){var p=prescribed(g.presc),parts=[];if(sv||p.sets)parts.push(sv||p.sets);parts.push(rv||p.reps||p.distance||"as prescribed");did="; did "+parts.join(" x ");}
   if(!byProg[g.prog]){byProg[g.prog]=[];order.push(g.prog);}var nt=val(g,"note").replace(/\s+/g," ").trim();byProg[g.prog].push("- "+g.name+" ("+g.presc+did+") = "+line+(nt?" | note: "+nt:""));});
@@ -288,7 +289,7 @@ fetch("balances/JB_EC.json",{cache:"no-cache"}).then(function(r){
    sessionStorage guard bounds it to a single reload per new version, so a
    lagging versions.json can never cause a reload loop. */
 (function(){try{
-var BID="20261126T180251Z",VK="JB_EC";
+var BID="20261221T182954Z",VK="JB_EC";
 if(!BID||!VK||BID.indexOf("__")===0)return;
 fetch("versions.json?_="+Date.now(),{cache:"no-store"}).then(function(r){
   return r.ok?r.json():null;
