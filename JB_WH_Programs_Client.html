@@ -4,7 +4,7 @@
 <meta charset="utf-8"/>
 <meta name="robots" content="noindex, nofollow"/>
 <meta http-equiv="Cache-Control" content="no-cache, must-revalidate"/>
-<meta name="jb-build" content="20261231T162456Z"/>
+<meta name="jb-build" content="20270101T172223Z"/>
 <meta name="jb-key" content="JB_WH"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>JB Health</title>
@@ -96,6 +96,14 @@ body{font-family:'DM Sans',sans-serif;background:var(--warm);color:var(--dark);m
 .archive-month .archive-month>.archive-month-header{min-height:50px;padding:10px 14px;}
 .archive-month .archive-month .arc-name{font-family:'DM Sans',sans-serif;font-size:16px;font-weight:500;}
 .archive-month .archive-month>.archive-month-body{padding:0 14px 6px;}
+.arc-mo{border-bottom:1px solid var(--border);}
+.arc-mo>summary{list-style:none;display:flex;align-items:center;gap:10px;min-height:56px;padding:8px 2px;cursor:pointer;-webkit-user-select:none;user-select:none;}
+.arc-mo>summary::-webkit-details-marker{display:none;}
+.arc-mo>summary::after{content:'\25BC';flex:none;width:33px;text-align:center;font-size:13px;color:var(--grey);transition:transform .2s;transform:rotate(-90deg);}
+.arc-mo[open]>summary::after{transform:none;}
+.arc-mo-name{flex:1;font-size:16px;font-weight:600;color:var(--navy);}
+.arc-mo-n{font-size:14px;color:var(--grey);}
+.arc-mo[open]{padding-bottom:8px;}
 #jb-contact{margin:20px 20px 8px;text-align:center;font-size:13px;color:var(--grey);line-height:1.7;}
 #jb-contact a{color:var(--blue);text-decoration:none;font-weight:500;}
 .jb-foot{margin:24px 20px calc(28px + env(safe-area-inset-bottom));text-align:center;font-size:12px;color:var(--grey);}
@@ -291,7 +299,7 @@ fetch("balances/JB_WH.json",{cache:"no-cache"}).then(function(r){
    sessionStorage guard bounds it to a single reload per new version, so a
    lagging versions.json can never cause a reload loop. */
 (function(){try{
-var BID="20261231T162456Z",VK="JB_WH";
+var BID="20270101T172223Z",VK="JB_WH";
 if(!BID||!VK||BID.indexOf("__")===0)return;
 fetch("versions.json?_="+Date.now(),{cache:"no-store"}).then(function(r){
   return r.ok?r.json():null;
@@ -500,17 +508,11 @@ XP-CSS*/}
 .xp-p-2d6fcba629a8e94e6d6df302260a929cf34428812544299e1bde33d26c142684{background-image:url(pics/2d6fcba629a8e94e6d6df302260a929cf34428812544299e1bde33d26c142684.jpg)}
 .xp-p-32d7ef47eb4dcc046ab8437aad81a892f18516b1baf54a5596cc1deef0cde6fe{background-image:url(pics/32d7ef47eb4dcc046ab8437aad81a892f18516b1baf54a5596cc1deef0cde6fe.jpg)}
 .xp-p-370e0c16007d64aa912dd5479547cb929d09a99c7835993fb3d5b4892c1e6c80{background-image:url(pics/370e0c16007d64aa912dd5479547cb929d09a99c7835993fb3d5b4892c1e6c80.jpg)}
-.xp-p-3c1b2f7706ce94e7e9dcc9249c4fbc42d6bdb1a6771e3f9c3fef14c379f12ff9{background-image:url(pics/3c1b2f7706ce94e7e9dcc9249c4fbc42d6bdb1a6771e3f9c3fef14c379f12ff9.jpg)}
 .xp-p-52c424158cd27189a97126c7124e63770b31c40990e4f5c8a5f12bc1738c10bf{background-image:url(pics/52c424158cd27189a97126c7124e63770b31c40990e4f5c8a5f12bc1738c10bf.jpg)}
 .xp-p-5b07439c127b02e9b3313a87fe616259f0b71f9552cda3517535bea03e34677c{background-image:url(pics/5b07439c127b02e9b3313a87fe616259f0b71f9552cda3517535bea03e34677c.jpg)}
-.xp-p-5d95464daecfbdb1785f048ae1d68e1c6db22f54d1cb08be63e592361e1b7880{background-image:url(pics/5d95464daecfbdb1785f048ae1d68e1c6db22f54d1cb08be63e592361e1b7880.jpg)}
-.xp-p-5e52ab9ec7ee6fb5563ec262d8d14decc4bcc482233a8c981d9504355a4b1ef0{background-image:url(pics/5e52ab9ec7ee6fb5563ec262d8d14decc4bcc482233a8c981d9504355a4b1ef0.jpg)}
 .xp-p-72879bbcafe3af89d3338377fc1b062c586a630ae47ef4e31c5b35e289afa8ac{background-image:url(pics/72879bbcafe3af89d3338377fc1b062c586a630ae47ef4e31c5b35e289afa8ac.jpg)}
-.xp-p-7c0ea15a81151b8fd5651cab9896d8b6945cc39bdda72c3e3ac056ffd6d9b39b{background-image:url(pics/7c0ea15a81151b8fd5651cab9896d8b6945cc39bdda72c3e3ac056ffd6d9b39b.jpg)}
 .xp-p-85274449644689fe73e372234ee421c2453c41620d4164610550e56270e6aba7{background-image:url(pics/85274449644689fe73e372234ee421c2453c41620d4164610550e56270e6aba7.jpg)}
-.xp-p-8b41bf0c30759c0f65068dd575033d2957341931c79f28517f8763c0b999c2c4{background-image:url(pics/8b41bf0c30759c0f65068dd575033d2957341931c79f28517f8763c0b999c2c4.jpg)}
 .xp-p-9159a415629ca132aacb2f9dc678fa1d0109c48727b6389ec891b9f16f880708{background-image:url(pics/9159a415629ca132aacb2f9dc678fa1d0109c48727b6389ec891b9f16f880708.jpg)}
-.xp-p-96dbbab07bea8d1675859828e76c5933166a8ea81a51d7f9ffab78db7d4e03ba{background-image:url(pics/96dbbab07bea8d1675859828e76c5933166a8ea81a51d7f9ffab78db7d4e03ba.jpg)}
 .xp-p-a0f7eda874560fcf093f686fc759c8860fcc06049124983f60d4ef3719ceb0ab{background-image:url(pics/a0f7eda874560fcf093f686fc759c8860fcc06049124983f60d4ef3719ceb0ab.jpg)}
 .xp-p-a20085fe8906ac9bca929bd0146e0335e861f88ff45a1a1361e05c7ea5acc3e8{background-image:url(pics/a20085fe8906ac9bca929bd0146e0335e861f88ff45a1a1361e05c7ea5acc3e8.jpg)}
 .xp-p-a33ee63b50b2828d3fbb940d2b22930f02a7e45bcabf7cd64792450e05064bf5{background-image:url(pics/a33ee63b50b2828d3fbb940d2b22930f02a7e45bcabf7cd64792450e05064bf5.jpg)}
@@ -520,13 +522,10 @@ XP-CSS*/}
 .xp-p-d34a00d9814d762c5f4b2870faaaad1b137ed978d193b27f1e4a8b9f730beebd{background-image:url(pics/d34a00d9814d762c5f4b2870faaaad1b137ed978d193b27f1e4a8b9f730beebd.jpg)}
 .xp-p-e0b2c5f88e7548aa284041b61b5b00de5cf577d2aa5d6a8442d4dcd517b570f6{background-image:url(pics/e0b2c5f88e7548aa284041b61b5b00de5cf577d2aa5d6a8442d4dcd517b570f6.jpg)}
 .xp-p-e4a447de69e28c9da3a8859e6a43b7f7dd28bda21249dffe093b2c6ff77283de{background-image:url(pics/e4a447de69e28c9da3a8859e6a43b7f7dd28bda21249dffe093b2c6ff77283de.jpg)}
-.xp-p-e5faa48ba5d32dcfcfa9f8f878ce17a2c33d344c814800e614522fd452b06b18{background-image:url(pics/e5faa48ba5d32dcfcfa9f8f878ce17a2c33d344c814800e614522fd452b06b18.jpg)}
 .xp-p-ea93ba23e4db1ff4f743a88e1847abe66c94ae2a0dba4d2857906244a6342219{background-image:url(pics/ea93ba23e4db1ff4f743a88e1847abe66c94ae2a0dba4d2857906244a6342219.jpg)}
 .xp-p-eeab399749d599091e1c8a24334d230f46d5b3037e1a74948eceb9ade01fb438{background-image:url(pics/eeab399749d599091e1c8a24334d230f46d5b3037e1a74948eceb9ade01fb438.jpg)}
-.xp-p-f007d409f7f33e522e19f37caf1250bb3deee477f09724d430aab13514d1d8b6{background-image:url(pics/f007d409f7f33e522e19f37caf1250bb3deee477f09724d430aab13514d1d8b6.jpg)}
 .xp-p-f0e66c3e34de3386b518809015df9163420b88e931075f224987dc1eaa2d5194{background-image:url(pics/f0e66c3e34de3386b518809015df9163420b88e931075f224987dc1eaa2d5194.jpg)}
 .xp-p-f33860ff4903ae72f1110812aae6032a85af42edb89cab5d90914ade6443d629{background-image:url(pics/f33860ff4903ae72f1110812aae6032a85af42edb89cab5d90914ade6443d629.jpg)}
-.xp-p-f4fee8721826a400e3f1e335b3782719ee1ff95c85a626c2933eb18eb8e27e0f{background-image:url(pics/f4fee8721826a400e3f1e335b3782719ee1ff95c85a626c2933eb18eb8e27e0f.jpg)}
 </style>
 </body>
 </html>

@@ -4,7 +4,7 @@
 <meta charset="utf-8"/>
 <meta name="robots" content="noindex, nofollow"/>
 <meta http-equiv="Cache-Control" content="no-cache, must-revalidate"/>
-<meta name="jb-build" content="20261221T183048Z"/>
+<meta name="jb-build" content="20270101T172214Z"/>
 <meta name="jb-key" content="JB_FR"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>JB Health</title>
@@ -96,6 +96,14 @@ body{font-family:'DM Sans',sans-serif;background:var(--warm);color:var(--dark);m
 .archive-month .archive-month>.archive-month-header{min-height:50px;padding:10px 14px;}
 .archive-month .archive-month .arc-name{font-family:'DM Sans',sans-serif;font-size:16px;font-weight:500;}
 .archive-month .archive-month>.archive-month-body{padding:0 14px 6px;}
+.arc-mo{border-bottom:1px solid var(--border);}
+.arc-mo>summary{list-style:none;display:flex;align-items:center;gap:10px;min-height:56px;padding:8px 2px;cursor:pointer;-webkit-user-select:none;user-select:none;}
+.arc-mo>summary::-webkit-details-marker{display:none;}
+.arc-mo>summary::after{content:'\25BC';flex:none;width:33px;text-align:center;font-size:13px;color:var(--grey);transition:transform .2s;transform:rotate(-90deg);}
+.arc-mo[open]>summary::after{transform:none;}
+.arc-mo-name{flex:1;font-size:16px;font-weight:600;color:var(--navy);}
+.arc-mo-n{font-size:14px;color:var(--grey);}
+.arc-mo[open]{padding-bottom:8px;}
 #jb-contact{margin:20px 20px 8px;text-align:center;font-size:13px;color:var(--grey);line-height:1.7;}
 #jb-contact a{color:var(--blue);text-decoration:none;font-weight:500;}
 .jb-foot{margin:24px 20px calc(28px + env(safe-area-inset-bottom));text-align:center;font-size:12px;color:var(--grey);}
@@ -291,7 +299,7 @@ fetch("balances/JB_FR.json",{cache:"no-cache"}).then(function(r){
    sessionStorage guard bounds it to a single reload per new version, so a
    lagging versions.json can never cause a reload loop. */
 (function(){try{
-var BID="20261221T183048Z",VK="JB_FR";
+var BID="20270101T172214Z",VK="JB_FR";
 if(!BID||!VK||BID.indexOf("__")===0)return;
 fetch("versions.json?_="+Date.now(),{cache:"no-store"}).then(function(r){
   return r.ok?r.json():null;
